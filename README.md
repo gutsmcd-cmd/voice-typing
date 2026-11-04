@@ -1,5 +1,7 @@
 # 音声入力 / Voice Typing
 
+**Includes offline AI (~102 MB) / オフラインAI内蔵（約102 MB）**
+
 話すだけで文字に。Offline voice typing: speak and it turns into text. Speech recognition runs **on your device**, so after the first download it works with no signal.
 
 - 🎤 Hold to talk, or tap once to start and tap again to stop (up to 5 minutes). Or pick an audio file.
