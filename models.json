@@ -1,0 +1,44 @@
+{
+ "partMB": 24,
+ "files": [
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "config.json"
+  },
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "generation_config.json"
+  },
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "preprocessor_config.json"
+  },
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "tokenizer.json"
+  },
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "tokenizer_config.json"
+  },
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "onnx/encoder_model.onnx",
+   "size": 82468078,
+   "sha256": "a9f3b752833b49e880dec91ee5b6d936112be7c3ea07c221024ba493439f46fe"
+  },
+  {
+   "repo": "onnx-community/whisper-base",
+   "rev": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+   "path": "onnx/decoder_model_merged_q4.onnx",
+   "size": 123602419,
+   "sha256": "09f83b71ceedc97dab1d90b914715dc532a646a147abda11d83c64867b7c319c"
+  }
+ ]
+}

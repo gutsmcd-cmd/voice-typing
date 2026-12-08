@@ -28,9 +28,9 @@ export default defineConfig({
       includeAssets: ['icons/icon-32.png', 'icons/icon-180.png'],
       manifest: {
         id: MANIFEST_ID,
-        name: 'Voice Typing',
-        short_name: 'Voice Typing',
-        description: 'Offline voice typing that runs on your device.',
+        name: "Voice Typing",
+        short_name: "Voice Typing",
+        description: "Speak and it turns into text. Recognition runs on this device, so it works with no signal. 話すと文字になります。端末の中で認識するので、電波がなくても使えます。",
         lang: 'en',
         dir: 'ltr',
         start_url: './',
@@ -47,8 +47,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,mjs}'],
-        maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webmanifest,woff2,wasm}'],
+        globIgnores: ['models/**', 'assets/*.wasm'],
+        maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [

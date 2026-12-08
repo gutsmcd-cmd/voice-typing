@@ -1,4 +1,4 @@
-export const MODEL_MB = 76
+export const MODEL_MB = 206
 
 let worker: Worker | null = null
 let loadP: Promise<void> | null = null

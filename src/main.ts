@@ -3,7 +3,9 @@ import { registerSW } from 'virtual:pwa-register'
 import { dict, type Lang, type Dict } from './i18n'
 import * as db from './db'
 import { clean, applyCommands } from './clean'
-import { loadModel, transcribe, toPcm16k, MODEL_MB } from './asr'
+import { modelCard, CARD_CSS } from './modelui'
+import { cleanup } from './modelstore'
+import { loadModel, transcribe, toPcm16k } from './asr'
 
 registerSW({ immediate: true })
 void db.askPersist()
@@ -16,6 +18,9 @@ const S = {
   text: '', lastRaw: '', ready: false, loading: false, busy: false, status: '', hist: [] as Entry[],
 }
 const T = (): Dict => dict[S.lang]
+document.head.append(Object.assign(document.createElement('style'), { textContent: CARD_CSS }))
+const card = modelCard(() => S.lang, undefined, () => void cleanup(['transformers-cache', 'onsei-nyuryoku-model']))
+void cleanup(['transformers-cache'])
 const app = document.getElementById('app')!
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...kids: (Node | string | null | false)[]) => {
   const e = document.createElement(tag)
@@ -39,6 +44,9 @@ const setStatus = (s: string) => { S.status = s; const el = document.querySelect
 // ---------- model ----------
 async function ensureModel(): Promise<boolean> {
   if (S.ready) return true
+  try {
+    if (!(await card.ready())) await card.get()
+  } catch { return false }
   S.loading = true
   setStatus(T().loading)
   try {
@@ -122,8 +130,7 @@ function render() {
         h('button', { className: 'tiny' + (S.big ? ' on' : ''), testid: 'big', onclick: () => { S.big = !S.big; void save(); render() } }, t.big),
         h('button', { className: 'tiny', testid: 'lang', onclick: () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; void save(); render() } }, t.toggle))),
     h('p', { className: 'lead' }, t.lead),
-    !S.ready && h('div', { className: 'note' }, h('p', {}, t.firstDl(MODEL_MB)),
-      h('button', { className: 'primary', testid: 'prep', disabled: S.loading, onclick: () => void ensureModel() }, t.prep)),
+    (card.refresh(), card.el),
     h('div', { className: 'status', testid: 'status', hidden: !S.status }, S.status),
     mic,
     h('div', { className: 'row' }, h('span', { className: 'small' }, t.speakLang), seg),
