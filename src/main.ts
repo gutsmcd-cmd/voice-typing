@@ -12,7 +12,7 @@ interface Entry { id: string; created: number; raw: string; text: string }
 type Spoken = 'ja' | 'en'
 
 const S = {
-  lang: 'ja' as Lang, big: false, tidy: true, spoken: 'ja' as Spoken,
+  lang: 'en' as Lang, big: false, tidy: true, spoken: 'ja' as Spoken,
   text: '', lastRaw: '', ready: false, loading: false, busy: false, status: '', hist: [] as Entry[],
 }
 const T = (): Dict => dict[S.lang]
