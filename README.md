@@ -8,7 +8,7 @@
 - Japanese or English (日本語 / English switch).
 - Optional rule-based tidy-up (no AI, instant): removes fillers (えー, えっと, あの, うーん, um, uh…), fixes punctuation and spacing, and turns spoken commands into line breaks: 「改行」/ "new line", 「新しい段落」/ "new paragraph".
 - Edit the text, then Copy or Share. History is kept only on your device (IndexedDB).
-- 日本語 by default with an English switch, and a 大きい文字 / Large text switch.
+- English by default with a 日本語 switch (the spoken language is English first, with Japanese as an option and remembered), and a 大きい文字 / Large text switch.
 
 How it works: OpenAI Whisper base (multilingual; full-precision encoder + 4-bit decoder, 209 MB; the old 8-bit files produced garbage) via [transformers.js](https://github.com/huggingface/transformers.js), downloaded once from this site, then offline.
 It's a small recogniser: it mishears sometimes, especially names and quiet or noisy audio. Read important text back.

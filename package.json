@@ -1,7 +1,7 @@
 {
   "name": "onsei-nyuryoku",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "音声入力 / Voice Typing: offline dictation with Whisper running on your device.",
   "license": "MIT",

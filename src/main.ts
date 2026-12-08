@@ -14,7 +14,7 @@ interface Entry { id: string; created: number; raw: string; text: string }
 type Spoken = 'ja' | 'en'
 
 const S = {
-  lang: 'en' as Lang, big: false, tidy: true, spoken: 'ja' as Spoken,
+  lang: 'en' as Lang, big: false, tidy: true, spoken: 'en' as Spoken,
   text: '', lastRaw: '', ready: false, loading: false, busy: false, status: '', hist: [] as Entry[],
 }
 const T = (): Dict => dict[S.lang]
@@ -121,7 +121,7 @@ function render() {
     oncontextmenu: (e: Event) => e.preventDefault(),
   }, h('span', { className: 'mt' }, recording ? t.stop : t.hold), h('span', { className: 'ms', testid: 'recsub' }, t.holdSub))
   const file = h('input', { type: 'file', accept: 'audio/*', hidden: true, onchange: (e: Event) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void handleAudio(f) } }) as HTMLInputElement
-  const seg = h('div', { className: 'seg' }, ...(['ja', 'en'] as Spoken[]).map((k) =>
+  const seg = h('div', { className: 'seg' }, ...(['en', 'ja'] as Spoken[]).map((k) =>
     h('button', { className: S.spoken === k ? 'on' : '', onclick: () => { S.spoken = k; void save(); render() } }, t[k])))
   const ta = h('textarea', { testid: 'text', value: S.text, placeholder: t.placeholder, oninput: (e: Event) => { S.text = (e.target as HTMLTextAreaElement).value; void save() } })
   app.replaceChildren(...([
@@ -156,7 +156,7 @@ function render() {
 
 async function init() {
   const p = await db.get<{ lang: Lang; big: boolean; tidy: boolean; spoken: Spoken; text: string }>('kv', 'prefs').catch(() => undefined)
-  if (p) Object.assign(S, p, { spoken: p.spoken === 'en' ? 'en' : 'ja' })
+  if (p) Object.assign(S, p, { spoken: p.spoken === 'ja' ? 'ja' : 'en' })
   S.hist = ((await db.all<Entry>('hist').catch(() => [])) ?? []).sort((a, b) => b.created - a.created)
   render()
   // Model was downloaded before: load it quietly from cache so the first recording is quick.
